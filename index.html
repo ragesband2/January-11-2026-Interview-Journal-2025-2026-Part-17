@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Journal 2025–2026</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #1a1a1a;
+    color: #f0f0f0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ff69b4;
+    text-shadow: 0 0 5px #ff69b4;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 50px;
+  }
+
+  th, td {
+    border: 1px solid #444;
+    padding: 12px;
+    text-align: left;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+
+  th {
+    background: #222;
+    color: #ffcc00;
+    font-size: 18px;
+  }
+
+  td:hover {
+    background: #333;
+    color: #00ffff;
+  }
+
+  /* Picture glow & hue rotation */
+  .image-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .image-container img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #ff69b4;
+    animation: hue 2s infinite linear, glow 2s infinite alternate;
+    transition: transform 0.3s;
+  }
+
+  .image-container img:hover {
+    transform: scale(1.05);
+  }
+
+  @keyframes hue {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 10px #ff69b4; }
+    100% { box-shadow: 0 0 20px #00ffff; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table id="journalTable">
+  <thead>
+    <tr>
+      <th>Question / Prompt</th>
+      <th>Answer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pagbumalik si ex at gusto nya one is to one at ayaw nya the more the merrier. Kasi selosa sya gusto nya makipagbreak kahit sya tanga hindi ikaw.
+</td>
+      <td class="clickable">Oo mangalahati sya kung gusto nya kung gusto nya maging masaya sa piling ng iba. Tanggapin nya yung break ang pambabae hindi broken yun kasi ang mga kabet sa utak loyal pero kapag puso nasaktan. Magsisi sya kung magalit man sya, iyak at away si third party nya mangalunya sa ere. Yung mga kabet ko mas loyal mambabae tayo habambuhay kasi ang move on marami masaya kung focus ka sa isa at mang-agaw it’s either focus sila sakin bahala sya sa buhay nya. Maging kuntento sila sakin. Mahal ko sila mahirap ba intindihin yung pagmamahal ang tunay na pagmamahal pinaghihirapan sa lahat hindi ako stick to one sila magstick to one sakin.</td>
+    </tr>
+    <!-- Pwede ka magdagdag ng marami pang rows dito -->
+  </tbody>
+</table>
+
+<div class="image-container">
+  <img src="https://picsum.photos/200?random=1" alt="Example 1">
+  <img src="https://picsum.photos/200?random=2" alt="Example 2">
+  <img src="https://picsum.photos/200?random=3" alt="Example 3">
+</div>
+
+<script>
+  // Speech synthesis
+  const tableCells = document.querySelectorAll('.clickable');
+
+  tableCells.forEach(cell => {
+    cell.addEventListener('click', () => {
+      const msg = new SpeechSynthesisUtterance();
+      msg.text = cell.textContent;
+
+      // Randomly pick male/female voice
+      const voices = window.speechSynthesis.getVoices();
+      msg.voice = voices.find(v => v.lang.includes('tl') && v.name.toLowerCase().includes(Math.random() > 0.5 ? 'male' : 'female')) || voices[0];
+      msg.rate = 1;
+      msg.pitch = 1;
+      window.speechSynthesis.speak(msg);
+    });
+  });
+
+  // Force update voices (Chrome quirk)
+  if (speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = () => {};
+  }
+</script>
+
+</body>
+</html>
